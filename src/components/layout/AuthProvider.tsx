@@ -10,12 +10,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
 
-  // Update last login time on app start
   useEffect(() => {
     if (user) {
-      dispatch(updateUser({ lastLogin: new Date() }));
+      dispatch(updateUser({ lastLogin: new Date().toISOString() }));
     }
-  }, [dispatch, user]);
+  }, [dispatch, user?.id]); // hanya trigger kalau user berubah
 
   return <>{children}</>;
 };
