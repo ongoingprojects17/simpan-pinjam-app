@@ -5,6 +5,8 @@ import { useAppSelector } from "./../hooks/redux";
 import Dashboard from "../pages/dashboard/Dashboard";
 import { ProtectedRoute } from "../components/layout/ProtectedRoute";
 import Login from "../pages/auth/Login";
+import { APP_ROUTES } from "../constants/route";
+import Member from "../pages/member/Member";
 
 // Placeholder components untuk halaman lainnya
 const MemberManagement = () => (
@@ -27,7 +29,11 @@ const AppRoutes: React.FC = () => {
       <Route
         path="/login"
         element={
-          !isAuthenticated ? <Login /> : <Navigate to="/dashboard" replace />
+          !isAuthenticated ? (
+            <Login />
+          ) : (
+            <Navigate to={APP_ROUTES.dashboard} replace />
+          )
         }
       />
 
@@ -36,13 +42,13 @@ const AppRoutes: React.FC = () => {
         path="/"
         element={
           <ProtectedRoute>
-            <Navigate to="/dashboard" replace />
+            <Navigate to={APP_ROUTES.dashboard} replace />
           </ProtectedRoute>
         }
       />
 
       <Route
-        path="/dashboard"
+        path={APP_ROUTES.dashboard}
         element={
           <ProtectedRoute>
             <Dashboard />
@@ -51,16 +57,16 @@ const AppRoutes: React.FC = () => {
       />
 
       <Route
-        path="/members"
+        path={APP_ROUTES.members}
         element={
           <ProtectedRoute>
-            <MemberManagement />
+            <Member />
           </ProtectedRoute>
         }
       />
 
       <Route
-        path="/pinjaman"
+        path={APP_ROUTES.pinjaman}
         element={
           <ProtectedRoute>
             <PinjamanManagement />
@@ -69,7 +75,7 @@ const AppRoutes: React.FC = () => {
       />
 
       <Route
-        path="/simpanan"
+        path={APP_ROUTES.simpanan}
         element={
           <ProtectedRoute>
             <SimpananManagement />
@@ -78,7 +84,7 @@ const AppRoutes: React.FC = () => {
       />
 
       <Route
-        path="/laporan"
+        path={APP_ROUTES.laporan}
         element={
           <ProtectedRoute>
             <Laporan />
