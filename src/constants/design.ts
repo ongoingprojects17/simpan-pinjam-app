@@ -55,9 +55,9 @@ export const DESIGN_TOKENS = {
       slow: "500ms",
     },
     easing: {
-      ease: "cubic-bezier(0.4, 0, 0.2, 1)",
-      easeIn: "cubic-bezier(0.4, 0, 1, 1)",
-      easeOut: "cubic-bezier(0, 0, 0.2, 1)",
+      ease: [0.4, 0, 0.2, 1],
+      easeIn: [0.4, 0, 1, 1],
+      easeOut: [0, 0, 0.2, 1],
     },
   },
 };
