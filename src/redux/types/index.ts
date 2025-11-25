@@ -1,8 +1,8 @@
-// Base Types
+// Base Types - Gunakan string untuk dates
 export interface BaseEntity {
   id: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string; // Ubah dari Date ke string
+  updatedAt: string; // Ubah dari Date ke string
   createdBy: string;
 }
 
@@ -11,7 +11,7 @@ export interface User extends BaseEntity {
   name: string;
   role: "admin" | "superadmin" | "member";
   isActive: boolean;
-  lastLogin?: Date;
+  lastLogin?: string; // Ubah dari Date ke string
   avatar?: string;
 }
 
@@ -19,13 +19,13 @@ export interface Member extends BaseEntity {
   nik: string;
   nama: string;
   tempatLahir: string;
-  tanggalLahir: Date;
+  tanggalLahir: string; // Ubah dari Date ke string
   alamat: string;
   pekerjaan: string;
   telepon: string;
   email?: string;
   nomorAnggota: string;
-  tanggalDaftar: Date;
+  tanggalDaftar: string; // Ubah dari Date ke string
   status: "active" | "inactive" | "suspended";
   saldoSimpanan: number;
   totalPinjaman: number;
@@ -37,13 +37,13 @@ export interface Member extends BaseEntity {
 export interface Pinjaman extends BaseEntity {
   kodePinjaman: string;
   memberId: string;
-  member?: Member; // Populated data
+  member?: Member;
   nominal: number;
-  tenor: number; // dalam bulan
-  margin: number; // persentase per tahun
+  tenor: number;
+  margin: number;
   angsuranPerBulan: number;
-  tanggalPencairan: Date;
-  tanggalJatuhTempo: Date;
+  tanggalPencairan: string; // Ubah dari Date ke string
+  tanggalJatuhTempo: string; // Ubah dari Date ke string
   status: "pending" | "approved" | "rejected" | "active" | "lunas" | "macet";
   sisaPokok: number;
   totalAngsuran: number;
@@ -57,7 +57,7 @@ export interface Angsuran extends BaseEntity {
   pinjamanId: string;
   angsuranKe: number;
   nominal: number;
-  tanggalBayar: Date;
+  tanggalBayar: string; // Ubah dari Date ke string
   denda: number;
   status: "paid" | "unpaid" | "late";
   keterangan?: string;
@@ -65,13 +65,13 @@ export interface Angsuran extends BaseEntity {
 
 export interface Simpanan extends BaseEntity {
   memberId: string;
-  member?: Member; // Populated data
+  member?: Member;
   jenis: "biasa" | "hari_raya" | "sukarela";
   nominal: number;
-  tanggal: Date;
+  tanggal: string; // Ubah dari Date ke string
   tipe: "setoran" | "penarikan";
   saldoAkhir: number;
-  targetHariRaya?: Date;
+  targetHariRaya?: string; // Ubah dari Date ke string
   setoranBulanan?: number;
   keterangan?: string;
 }
@@ -87,7 +87,7 @@ export interface LaporanNeraca {
     total: number;
   };
   modal: number;
-  tanggal: Date;
+  tanggal: string; // Ubah dari Date ke string
   periode: string;
 }
 
@@ -130,12 +130,25 @@ export interface AuditLog extends BaseEntity {
   action: string;
   resource: string;
   resourceId: string;
-  changes: any;
+  changes: Record<string, unknown>;
   ipAddress?: string;
   userAgent?: string;
 }
 
-// State Types
+// State Types - Update juga untuk dates
+export interface LaporanState {
+  neraca: LaporanNeraca | null;
+  labaRugi: LaporanLabaRugi | null;
+  cashflow: LaporanCashflow | null;
+  loading: boolean;
+  error: string | null;
+  periode: {
+    start: string; // Ubah dari Date ke string
+    end: string; // Ubah dari Date ke string
+  };
+}
+
+//state
 export interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
@@ -178,18 +191,6 @@ export interface SimpananState {
   };
 }
 
-export interface LaporanState {
-  neraca: LaporanNeraca | null;
-  labaRugi: LaporanLabaRugi | null;
-  cashflow: LaporanCashflow | null;
-  loading: boolean;
-  error: string | null;
-  periode: {
-    start: Date;
-    end: Date;
-  };
-}
-
 export interface UIState {
   sidebarOpen: boolean;
   modals: {
@@ -216,13 +217,12 @@ export interface Notification {
   duration?: number;
   read: boolean;
 }
-
-// Form Types
+// Form Types - Update untuk string dates
 export interface MemberFormData {
   nik: string;
   nama: string;
   tempatLahir: string;
-  tanggalLahir: string;
+  tanggalLahir: string; // Tetap string
   alamat: string;
   pekerjaan: string;
   telepon: string;
@@ -237,7 +237,7 @@ export interface PinjamanFormData {
   tenor: number;
   margin: number;
   tujuanPinjaman: string;
-  tanggalPencairan: string;
+  tanggalPencairan: string; // Tetap string
   keterangan?: string;
 }
 
@@ -246,8 +246,8 @@ export interface SimpananFormData {
   jenis: "biasa" | "hari_raya" | "sukarela";
   nominal: number;
   tipe: "setoran" | "penarikan";
-  tanggal: string;
-  targetHariRaya?: string;
+  tanggal: string; // Tetap string
+  targetHariRaya?: string; // Tetap string
   setoranBulanan?: number;
   keterangan?: string;
 }
@@ -256,7 +256,7 @@ export interface AngsuranFormData {
   pinjamanId: string;
   nominal: number;
   denda: number;
-  tanggalBayar: string;
+  tanggalBayar: string; // Tetap string
   keterangan?: string;
 }
 

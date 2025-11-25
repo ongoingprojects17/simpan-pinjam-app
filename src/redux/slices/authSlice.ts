@@ -1,7 +1,10 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { AuthState, User } from "../types";
 
-// Load initial state from localStorage untuk persistensi
+// Helper function untuk convert date ke string
+const dateToString = (date: Date): string => date.toISOString();
+
+// Load initial state dari localStorage
 const loadInitialState = (): AuthState => {
   try {
     const saved = localStorage.getItem("authState");
@@ -9,7 +12,6 @@ const loadInitialState = (): AuthState => {
       const parsed = JSON.parse(saved);
       return {
         ...parsed,
-        user: parsed.user ? { ...parsed.user, lastLogin: new Date() } : null,
         loading: false,
         error: null,
       };
@@ -99,7 +101,7 @@ const authSlice = createSlice({
         state.user = {
           ...state.user,
           ...action.payload,
-          updatedAt: new Date(),
+          updatedAt: dateToString(new Date()),
         };
 
         // Update localStorage
